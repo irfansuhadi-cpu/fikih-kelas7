@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif Fikih Kelas VII – Bersuci (Thaharah)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f9d58;
+      --primary-dark: #0b7a43;
+      --secondary: #0284c7;
+      --secondary-light: #e0f2fe;
+      --accent: #f59e0b;
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 157, 88, 0.12), 0 8px 10px -6px rgba(2, 132, 199, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+
+    /* Header & Progress */
+    header {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white; padding: 14px 20px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .header-inner { max-width: 1050px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .student-badge { background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; }
+
+    .progress-wrap { max-width: 1050px; margin: 12px auto 0; padding: 0 20px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 5px; }
+    .progress-bar { width: 100%; height: 10px; background: #d1fae5; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.4s ease; }
+
+    /* Navigation */
+    nav { max-width: 1050px; margin: 16px auto; padding: 0 20px; display: flex; gap: 8px; overflow-x: auto; }
+    .nav-btn {
+      background: var(--surface); border: 2px solid transparent; color: var(--text);
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; white-space: nowrap; transition: all 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .nav-btn:hover { transform: translateY(-2px); border-color: var(--secondary); }
+    .nav-btn.active { background: var(--primary); color: white; border-color: var(--primary-dark); }
+    .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Container & Sections */
+    main { max-width: 1050px; margin: auto; padding: 0 20px; }
+    .section { display: none; animation: fadeIn 0.35s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface); border-radius: var(--radius); padding: 26px;
+      box-shadow: var(--shadow); border: 1px solid #e2e8f0; margin-bottom: 20px;
+    }
+
+    h1 { font-size: 1.9rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; }
+    h2 { font-size: 1.4rem; font-weight: 800; color: var(--secondary); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+    p { line-height: 1.65; margin-bottom: 12px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      border: none; cursor: pointer; transition: all 0.2s; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-secondary:hover { background: #0369a1; transform: translateY(-2px); }
+    .btn-outline { background: white; color: var(--secondary); border: 2px solid var(--secondary); }
+    .btn-outline:hover { background: var(--secondary-light); }
+    .btn-warning { background: var(--accent); color: white; }
+
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 12px;
+      font-size: 0.95rem; transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    /* Hero Welcome */
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+    @media (max-width: 768px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .google-links-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Materi Layout */
+    .materi-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .materi-tab {
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px;
+      text-align: left; cursor: pointer; font-weight: 700; font-size: 0.88rem; transition: 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .materi-tab.active { background: #ecfdf5; border-color: var(--primary); color: var(--primary-dark); }
+    .materi-tab.done::after { content: "✓"; margin-left: auto; background: var(--primary); color: white; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; }
+
+    .materi-content-box { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; }
+    @media (max-width: 768px) { .materi-content-box { grid-template-columns: 1fr; } }
+    .illustration-box {
+      background: linear-gradient(145deg, #e0f2fe, #dcfce7); border-radius: 16px;
+      padding: 20px; text-align: center; border: 2px solid #bae6fd;
+    }
+    .illustration-box svg { width: 100%; max-width: 240px; height: auto; }
+    .materi-list { padding-left: 20px; margin-bottom: 14px; }
+    .materi-list li { margin-bottom: 8px; line-height: 1.6; }
+
+    /* Video Responsive */
+    .video-container {
+      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+      border-radius: 14px; background: #0f172a; margin-top: 12px;
+    }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Quiz & Evaluasi */
+    .question-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .option-label {
+      display: flex; align-items: center; gap: 10px; background: white; padding: 11px 14px;
+      border: 2px solid #e2e8f0; border-radius: 10px; margin-top: 8px; cursor: pointer; transition: 0.15s;
+    }
+    .option-label:hover { border-color: var(--secondary); background: #f0f9ff; }
+    .option-label input { accent-color: var(--primary); width: 18px; height: 18px; }
+
+    /* Game Mencocokkan */
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-item {
+      padding: 14px; border-radius: 12px; border: 2px solid #cbd5e1; background: white;
+      cursor: pointer; font-weight: 600; font-size: 0.92rem; transition: 0.2s;
+    }
+    .match-item.selected { border-color: var(--secondary); background: #e0f2fe; transform: scale(1.02); }
+    .match-item.matched { border-color: var(--primary); background: #dcfce7; color: var(--primary-dark); cursor: default; }
+    .match-item.wrong { border-color: #ef4444; background: #fee2e2; }
+
+    /* Modal Konfigurasi Guru */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      z-index: 200; place-items: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal { background: white; border-radius: 18px; max-width: 560px; width: 100%; padding: 26px; max-height: 90vh; overflow-y: auto; }
+
+    .score-banner {
+      background: linear-gradient(135deg, #dcfce7, #e0f2fe); border: 2px solid var(--primary);
+      border-radius: 16px; padding: 22px; text-align: center; margin-top: 18px;
+    }
+    .score-number { font-size: 2.8rem; font-weight: 800; color: var(--primary-dark); }
+    .badge-info { display: inline-block; background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">🕌 FIKIH KELAS VII • BERSUCI (THAHARAH)</div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span class="student-badge" id="badgeIdentitas">👤 Tamu (Belum Isi Identitas)</span>
+      <button class="btn btn-warning" style="padding:7px 12px; font-size:0.8rem;" onclick="toggleModal(true)">⚙️ Pengaturan Guru</button>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progres Belajar Peserta Didik</span>
+    <span id="progressText">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<nav id="mainNav">
+  <button class="nav-btn active" onclick="showSection('home', this)">🏠 Beranda</button>
+  <button class="nav-btn" onclick="showSection('tujuan', this)">🎯 Tujuan</button>
+  <button class="nav-btn" onclick="showSection('materi', this)">📖 Materi (8 Topik)</button>
+  <button class="nav-btn" onclick="showSection('video', this)">🎬 Video</button>
+  <button class="nav-btn" onclick="showSection('kuis', this)">📝 Kuis (10 Soal)</button>
+  <button class="nav-btn" onclick="showSection('game', this)">🎮 Game Cocokkan</button>
+  <button class="nav-btn" onclick="showSection('evaluasi', this)">🏆 Evaluasi Akhir</button>
+</nav>
+
+<main>
+  <!-- 1. HALAMAN PEMBUKA & IDENTITAS -->
+  <section id="home" class="section active">
+    <div class="card">
+      <div class="hero-grid">
+        <div>
+          <span class="badge-info">Kurikulum Merdeka • Fikih SMP/MTs Kelas VII</span>
+          <h1>AYO BELAJAR FIKIH: BERSUCI</h1>
+          <p>Selamat datang di media pembelajaran interaktif! Mari pelajari tata cara bersuci (thaharah) agar ibadah salat dan amal harian kita sah serta diterima oleh Allah Swt.</p>
+          
+          <div class="card" style="background:#f8fafc; padding:18px; margin-top:16px;">
+            <h3>✏️ Isi Identitas Peserta Didik</h3>
+            <div class="form-group">
+              <label for="inputNama">Nama Lengkap Siswa</label>
+              <input type="text" id="inputNama" placeholder="Contoh: Ahmad Fauzan" />
+            </div>
+            <div class="form-group">
+              <label for="inputKelas">Kelas</label>
+              <select id="inputKelas">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VII-A">VII-A</option>
+                <option value="VII-B">VII-B</option>
+                <option value="VII-C">VII-C</option>
+                <option value="VII-D">VII-D</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="simpanIdentitas()">🚀 Mulai Belajar Sekarang</button>
+          </div>
+        </div>
+
+        <div class="illustration-box">
+          <!-- Ilustrasi SVG Masjid & Air Suci -->
+          <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="130" r="110" fill="#ffffff" opacity="0.85"/>
+            <path d="M90 180 L90 120 Q150 60 210 120 L210 180 Z" fill="#0f9d58"/>
+            <path d="M150 55 L150 38 M143 45 L157 45" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <rect x="70" y="100" width="16" height="80" rx="4" fill="#0284c7"/>
+            <rect x="214" y="100" width="16" height="80" rx="4" fill="#0284c7"/>
+            <path d="M135 180 L135 145 Q150 130 165 145 L165 180 Z" fill="#e0f2fe"/>
+            <path d="M60 195 Q105 182 150 195 T240 195" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+            <path d="M75 212 Q112 200 150 212 T225 212" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <p style="font-weight:700; color:var(--primary-dark); margin-top:10px;">"Kebersihan adalah sebagian dari iman."</p>
+        </div>
+      </div>
+
+      <!-- Tombol Integrasi Google -->
+      <div class="google-links-bar">
+        <a id="btnGoogleDocs" href="#" target="_blank" class="btn btn-outline" onclick="cekLinkGoogle(event, 'docs')">📄 Buka Materi Google Docs</a>
+        <a id="btnGoogleSheet" href="#" target="_blank" class="btn btn-outline" onclick="cekLinkGoogle(event, 'sheet')">📊 Lihat Hasil Penilaian</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TUJUAN PEMBELAJARAN -->
+  <section id="tujuan" class="section">
+    <div class="card">
+      <h2>🎯 Capaian & Tujuan Pembelajaran</h2>
+      <div style="background:#ecfdf5; border-left:5px solid var(--primary); padding:14px 18px; border-radius:10px; margin-bottom:18px;">
+        <strong>Capaian Pembelajaran:</strong> Peserta didik memahami bersuci dan tata cara bersuci.
+      </div>
+      <p>Setelah mengikuti seluruh rangkaian pembelajaran ini, peserta didik diharapkan mampu:</p>
+      <ol class="materi-list" style="font-weight:600;">
+        <li>Menjelaskan pengertian bersuci (thaharah) dengan bahasa yang benar.</li>
+        <li>Mengidentifikasi macam-macam najis dan hadas beserta contohnya.</li>
+        <li>Menyebutkan alat-alat yang sah digunakan untuk bersuci.</li>
+        <li>Menjelaskan tata cara berwudu, mandi wajib, dan tayamum secara urut.</li>
+        <li>Menunjukkan perilaku menjaga kebersihan dan kesucian dalam kehidupan sehari-hari.</li>
+      </ol>
+      <button class="btn btn-primary" onclick="showSection('materi', document.querySelectorAll('.nav-btn')[2])">Lanjut ke Materi Pembelajaran ➡️</button>
+    </div>
+  </section>
+
+  <!-- 3. MATERI PEMBELAJARAN INTERAKTIF -->
+  <section id="materi" class="section">
+    <div class="card">
+      <h2>📖 Materi Pembelajaran Interaktif</h2>
+      <p>Klik setiap topik di bawah ini untuk mempelajari materi dan mencatat progres belajarmu:</p>
+      <div class="materi-tabs" id="materiTabs"></div>
+      <div id="materiDetail" class="materi-content-box"></div>
+    </div>
+  </section>
+
+  <!-- 4. VIDEO PEMBELAJARAN -->
+  <section id="video" class="section">
+    <div class="card">
+      <h2>🎬 Video Pembelajaran Bersuci (Thaharah)</h2>
+      <p>Simak video panduan praktik wudu, tayamum, dan mandi wajib berikut dengan saksama.</p>
+      <div class="video-container">
+        <iframe id="youtubeFrame" src="https://www.youtube.com/embed/2v9N4W6yR1A" title="Video Pembelajaran Fikih Bersuci" allowfullscreen></iframe>
+      </div>
+      <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-secondary" onclick="gantiVideo('https://www.youtube.com/embed/2v9N4W6yR1A')">▶️ Video 1: Tata Cara Wudu</button>
+        <button class="btn btn-outline" onclick="gantiVideo('https://www.youtube.com/embed/k9Q7P8L1m2E')">▶️ Video 2: Tata Cara Tayamum</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KUIS INTERAKTIF 10 SOAL -->
+  <section id="kuis" class="section">
+    <div class="card">
+      <h2>📝 Kuis Interaktif (10 Soal Pilihan Ganda)</h2>
+      <p>Pilihlah satu jawaban yang paling tepat! Nilai akan dihitung otomatis dan dikirim ke rekap guru.</p>
+      <div id="quizContainer"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="submitKuis()">✅ Selesai & Cek Nilai Kuis</button>
+        <button class="btn btn-outline" onclick="resetKuis()">🔄 Ulangi Kuis</button>
+      </div>
+      <div id="kuisResult"></div>
+    </div>
+  </section>
+
+  <!-- 6. PERMAINAN EDUKATIF MENCOCOKKAN -->
+  <section id="game" class="section">
+    <div class="card">
+      <h2>🎮 Game Edukatif: Cocokkan Istilah & Pengertian</h2>
+      <p>Klik satu <strong>Istilah Fikih</strong> di kolom kiri, lalu klik <strong>Pengertian</strong> yang sesuai di kolom kanan!</p>
+      <div class="match-grid">
+        <div class="match-col" id="colTerms"></div>
+        <div class="match-col" id="colDefs"></div>
+      </div>
+      <div style="margin-top:16px; display:flex; gap:12px; align-items:center;">
+        <button class="btn btn-outline" onclick="initGame()">🔄 Acak Ulang Permainan</button>
+        <span id="gameStatus" style="font-weight:700; color:var(--primary-dark);">Terjawab: 0 / 5</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. EVALUASI AKHIR (PG + ESAI) -->
+  <section id="evaluasi" class="section">
+    <div class="card">
+      <h2>🏆 Evaluasi Akhir Bab Bersuci</h2>
+      <p>Kerjakan 5 soal pilihan ganda dan 2 soal uraian singkat berikut sebagai penilaian akhir bab.</p>
+      <div id="evalPgContainer"></div>
+
+      <h3 style="margin-top:20px;">✍️ Soal Esai / Uraian Singkat</h3>
+      <div class="question-card">
+        <label for="esai1">1. Jelaskan perbedaan mendasar antara najis dan hadas beserta masing-masing contohnya!</label>
+        <textarea id="esai1" rows="3" placeholder="Tulis jawabanmu di sini..."></textarea>
+      </div>
+      <div class="question-card">
+        <label for="esai2">2. Bagaimana cara bersuci jika seseorang sedang sakit parah dan dokter melarangnya terkena air?</label>
+        <textarea id="esai2" rows="3" placeholder="Tulis jawabanmu di sini..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="submitEvaluasi()">📤 Kirim Hasil Evaluasi Akhir</button>
+        <button class="btn btn-outline" onclick="ulangSemua()">🔁 Ulangi Pembelajaran dari Awal</button>
+      </div>
+      <div id="evalResult"></div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL KONFIGURASI GURU -->
+<div class="modal-backdrop" id="configModal">
+  <div class="modal">
+    <h2>⚙️ Konfigurasi Tautan Google (Khusus Guru)</h2>
+    <p style="font-size:0.88rem; color:var(--muted);">Tempel URL Google Docs, Google Spreadsheet, dan Web App Google Apps Script di bawah ini. Pengaturan tersimpan otomatis di browser.</p>
+    <div class="form-group">
+      <label>URL Google Docs (Materi Pembelajaran)</label>
+      <input type="url" id="cfgDocsUrl" placeholder="https://docs.google.com/document/d/..." />
+    </div>
+    <div class="form-group">
+      <label>URL Google Spreadsheet (Lihat Hasil Penilaian)</label>
+      <input type="url" id="cfgSheetUrl" placeholder="https://docs.google.com/spreadsheets/d/..." />
+    </div>
+    <div class="form-group">
+      <label>URL Web App Google Apps Script (Pengirim Data Otomatis)</label>
+      <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+    </div>
+    <div class="form-group">
+      <label>URL Embed Video YouTube Utama</label>
+      <input type="url" id="cfgYoutubeUrl" placeholder="https://www.youtube.com/embed/..." />
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="toggleModal(false)">Batal</button>
+      <button class="btn btn-primary" onclick="simpanConfigGuru()">💾 Simpan Konfigurasi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ================= DATA MATERI (8 TOPIK) =================
+  const dataMateri = [
+    {
+      judul: "1. Pengertian Bersuci (Thaharah)",
+      isi: `<p><strong>Thaharah</strong> secara bahasa berarti <em>bersih dan suci</em> dari kotoran. Secara istilah fikih, thaharah adalah menyucikan diri, pakaian, dan tempat dari hadas dan najis sesuai syariat Islam.</p>
+            <ul class="materi-list">
+              <li><strong>Dalil:</strong> Allah Swt. mencintai orang-orang yang bertaubat dan menyucikan diri (QS. Al-Baqarah: 222).</li>
+              <li><strong>Pembagian:</strong> Bersuci dari <em>najis</em> (benda kotor) dan bersuci dari <em>hadas</em> (keadaan tidak suci).</li>
+            </ul>`,
+      svg: `<svg viewBox="0 0 200 180"><circle cx="100" cy="90" r="70" fill="#dcfce7"/><path d="M100 35 C100 35 135 80 135 108 A35 35 0 1 1 65 108 C65 80 100 35 100 35 Z" fill="#0284c7"/><circle cx="88" cy="100" r="7" fill="#ffffff" opacity="0.7"/></svg>`,
+      caption: "Air suci menyucikan sebagai sarana utama thaharah."
+    },
+    {
+      judul: "2. Najis & Macam-Macamnya",
+      isi: `<p><strong>Najis</strong> adalah kotoran yang menjadi sebab terhalangnya seseorang untuk beribadah kepada Allah Swt.</p>
+            <ul class="materi-list">
+              <li><strong>Najis Mukhaffafah (Ringan):</strong> Air kencing bayi laki-laki yang belum makan selain ASI dan belum berusia 2 tahun. Cara menyucikan: cukup dipercikkan air.</li>
+              <li><strong>Najis Mutawassithah (Sedang):</strong> Darah, nanah, kotoran manusia/hewan, bangkai, khamar. Cara menyucikan: dibasuh air hingga hilang warna, bau, dan rasanya.</li>
+              <li><strong>Najis Mughallazhah (Berat):</strong> Najis anjing dan babi. Cara menyucikan: dibasuh 7 kali, salah satunya dicampur tanah/debu suci.</li>
+            </ul>`,
+      svg: `<svg viewBox="0 0 200 180"><rect x="25" y="30" width="150" height="35" rx="8" fill="#bbf7d0"/><text x="100" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#065f46">1. Mukhaffafah (Ringan)</text><rect x="25" y="75" width="150" height="35" rx="8" fill="#bae6fd"/><text x="100" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#075985">2. Mutawassithah (Sedang)</text><rect x="25" y="120" width="150" height="35" rx="8" fill="#fecaca"/><text x="100" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">3. Mughallazhah (Berat)</text></svg>`,
+      caption: "Tiga tingkatan najis dalam syariat Islam."
+    },
+    {
+      judul: "3. Hadas & Macam-Macamnya",
+      isi: `<p><strong>Hadas</strong> adalah keadaan tidak suci pada diri seorang muslim yang menyebabkan tidak sahnya salat, tawaf, dan menyentuh mushaf Al-Qur'an.</p>
+            <ul class="materi-list">
+              <li><strong>Hadas Kecil:</strong> Disebabkan keluar sesuatu dari qubul/dubur, tidur nyenyak tidak tetap posisi duduknya, hilang akal, atau bersentuhan kulit lawan jenis non-mahram (menurut Syafi'iyah). Cara menyucikannya: <strong>Berwudu</strong> atau <strong>Tayamum</strong>.</li>
+              <li><strong>Hadas Besar:</strong> Disebabkan haid, nifas, wiladah (melahirkan), keluar mani, atau meninggal dunia. Cara menyucikannya: <strong>Mandi Wajib</strong> atau <strong>Tayamum</strong>.</li>
+            </ul>`,
+      svg: `<svg viewBox="0 0 200 180"><circle cx="65" cy="90" r="45" fill="#bae6fd"/><text x="65" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Hadas Kecil</text><text x="65" y="103" text-anchor="middle" font-size="10" fill="#0369a1">→ Wudu</text><circle cx="138" cy="90" r="45" fill="#bbf7d0"/><text x="138" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Hadas Besar</text><text x="138" y="103" text-anchor="middle" font-size="10" fill="#065f46">→ Mandi Wajib</text></svg>`,
+      caption: "Perbedaan cara menyucikan hadas kecil dan hadas besar."
+    },
+    {
+      judul: "4. Alat-Alat untuk Bersuci",
+      isi: `<p>Islam menyediakan beberapa alat sah yang dapat digunakan untuk bersuci:</p>
+            <ul class="materi-list">
+              <li><strong>Air Mutlak (Suci Menyucikan):</strong> Air hujan, air laut, air sungai, air sumur, air mata air, air salju, dan air embun.</li>
+              <li><strong>Debu / Tanah Suci:</strong> Digunakan untuk bertayamum dan campuran basuhan najis mughallazhah.</li>
+              <li><strong>Batu / Benda Padat Kesat (Istinja):</strong> Batu, tisu, atau kayu kering untuk membersihkan najis setelah buang air jika tidak ada air.</li>
+            </ul>`,
+      svg: `<svg viewBox="0 0 200 180"><circle cx="60" cy="65" r="28" fill="#38bdf8"/><text x="60" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">AIR</text><circle cx="140" cy="65" r="28" fill="#d97706"/><text x="140" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">DEBU</text><circle cx="100" cy="130" r="28" fill="#64748b"/><text x="100" y="135" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">BATU</text></svg>`,
+      caption: "Tiga alat utama bersuci: Air mutlak, debu suci, dan batu/benda kesat."
+    },
+    {
+      judul: "5. Tata Cara Berwudu",
+      isi: `<p><strong>Rukun Wudu</strong> (wajib dilakukan secara tertib/berurutan):</p>
+            <ol class="materi-list">
+              <li>Niat di dalam hati bersamaan membasuh wajah.</li>
+              <li>Membasuh seluruh bagian wajah (3x sunah).</li>
+              <li>Membasuh kedua tangan sampai siku.</li>
+              <li>Mengusap sebagian kepala/rambut.</li>
+              <li>Membasuh kedua kaki sampai mata kaki.</li>
+              <li>Tertib (berurutan tidak boleh dibolak-balik).</li>
+            </ol>`,
+      svg: `<svg viewBox="0 0 200 180"><rect x="30" y="25" width="140" height="130" rx="14" fill="#e0f2fe"/><text x="100" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#0284c7">6 RUKUN WUDU</text><text x="100" y="76" text-anchor="middle" font-size="11" fill="#1e293b">1. Niat • 2. Wajah</text><text x="100" y="98" text-anchor="middle" font-size="11" fill="#1e293b">3. Tangan • 4. Kepala</text><text x="100" y="120" text-anchor="middle" font-size="11" fill="#1e293b">5. Kaki • 6. Tertib</text></svg>`,
+      caption: "Urutan rukun wudu yang wajib dikerjakan secara tertib."
+    },
+    {
+      judul: "6. Tata Cara Mandi Wajib",
+      isi: `<p><strong>Mandi Wajib (Mandi Junub)</strong> dilakukan untuk menghilangkan hadas besar.</p>
+            <ul class="materi-list">
+              <li><strong>Rukun Mandi Wajib:</strong> (1) Niat menghilangkan hadas besar saat pertama kali menyiram air ke tubuh, dan (2) Meratakan air ke seluruh permukaan kulit dan rambut tubuh tanpa terkecuali.</li>
+              <li><strong>Sunah Mandi Wajib:</strong> Membaca basmalah, mencuci tangan, membersihkan kotoran/najis di badan, berwudu terlebih dahulu, dan mendahulukan anggota tubuh sebelah kanan.</li>
+            </ul>`,
+      svg: `<svg viewBox="0 0 200 180"><path d="M50 40 L150 40" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/><line x1="70" y1="55" x2="70" y2="145" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 6"/><line x1="100" y1="55" x2="100" y2="145" stroke="#0284c7" stroke-width="4" stroke-dasharray="8 6"/><line x1="130" y1="55" x2="130" y2="145" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 6"/></svg>`,
+      caption: "Meratakan air suci ke seluruh tubuh dengan niat menghilangkan hadas besar."
+    },
+    {
+      judul: "7. Tata Cara Tayamum",
+      isi: `<p><strong>Tayamum</strong> adalah mengusapkan debu suci ke wajah dan kedua tangan sebagai pengganti wudu atau mandi wajib ketika tidak ada air atau sakit yang tidak boleh terkena air.</p>
+            <ol class="materi-list">
+              <li>Niat tayamum untuk diperbolehkan mengerjakan salat.</li>
+              <li>Menepukkan kedua telapak tangan pada debu suci, lalu meniupnya perlahan.</li>
+              <li>Mengusapkan kedua telapak tangan ke seluruh wajah (1 kali).</li>
+              <li>Menepukkan kembali tangan pada debu di tempat berbeda, lalu mengusap tangan kanan hingga siku dan tangan kiri hingga siku.</li>
+              <li>Tertib.</li>
+            </ol>`,
+      svg: `<svg viewBox="0 0 200 180"><ellipse cx="100" cy="135" rx="70" ry="22" fill="#d97706"/><circle cx="75" cy="85" r="24" fill="#fde68a" stroke="#b45309" stroke-width="3"/><circle cx="125" cy="85" r="24" fill="#fde68a" stroke="#b45309" stroke-width="3"/><text x="100" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Debu Suci → Wajah & Tangan</text></svg>`,
+      caption: "Tayamum menggunakan debu suci untuk wajah dan kedua tangan."
+    },
+    {
+      judul: "8. Hikmah & Manfaat Bersuci",
+      isi: `<p>Membiasakan hidup bersih dan suci memberikan manfaat luar biasa bagi dunia dan akhirat:</p>
+            <ul class="materi-list">
+              <li>Menjadi syarat sahnya ibadah salat dan tawaf.</li>
+              <li>Menjaga kesehatan tubuh dan mencegah berbagai penyakit kulit/kuman.</li>
+              <li>Menumbuhkan rasa percaya diri, ketenangan batin, dan kenyamanan bergaul.</li>
+              <li>Dicintai Allah Swt. dan Rasul-Nya serta mencerminkan akhlak mulia seorang muslim.</li>
+            </ul>`,
+      svg: `<svg viewBox="0 0 200 180"><path d="M100 150 C40 110 30 60 65 45 C85 37 100 55 100 55 C100 55 115 37 135 45 C170 60 160 110 100 150 Z" fill="#0f9d58"/><text x="100" y="95" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">SEHAT & SUCI</text></svg>`,
+      caption: "Hidup bersih menjaga kesehatan jasmani dan kesucian rohani."
+    }
+  ];
+
+  // ================= DATA KUIS (10 SOAL) =================
+  const soalKuis = [
+    { q: "Secara bahasa, kata thaharah memiliki arti...", opts: ["Bersih dan suci", "Sabar dan ikhlas", "Tenang dan damai", "Sehat dan kuat"], ans: 0 },
+    { q: "Air kencing bayi laki-laki yang belum berusia 2 tahun dan hanya minum ASI termasuk najis...", opts: ["Mutawassithah", "Mukhaffafah", "Mughallazhah", "Makruh"], ans: 1 },
+    { q: "Cara menyucikan najis mughallazhah (jilatan anjing) adalah dibasuh sebanyak...", opts: ["3 kali dengan air hangat", "5 kali dengan sabun", "7 kali, salah satunya dicampur tanah suci", "1 kali hingga hilang baunya"], ans: 2 },
+    { q: "Keadaan tidak suci pada diri seseorang sehingga tidak sah melakukan salat disebut...", opts: ["Najis", "Hadas", "Kotoran", "Syubhat"], ans: 1 },
+    { q: "Berikut ini yang merupakan penyebab hadas besar adalah...", opts: ["Buang angin", "Tidur nyenyak", "Haid dan nifas", "Menyentuh kotoran cicak"], ans: 2 },
+    { q: "Air kelapa, air kopi, dan air teh hukumnya...", opts: ["Suci dan menyucikan", "Suci tetapi tidak menyucikan", "Najis", "Mutajannis"], ans: 1 },
+    { q: "Urutan rukun wudu yang keempat adalah...", opts: ["Membasuh wajah", "Membasuh kedua tangan", "Mengusap sebagian kepala", "Membasuh kedua kaki"], ans: 2 },
+    { q: "Rukun mandi wajib yang utama selain niat adalah...", opts: ["Membaca doa panjang", "Menggosok gigi", "Meratakan air ke seluruh tubuh", "Berendam di sungai"], ans: 2 },
+    { q: "Anggota tubuh yang diusap saat melakukan tayamum adalah...", opts: ["Wajah dan kedua kaki", "Wajah dan kedua tangan sampai siku", "Kepala dan telinga", "Seluruh badan"], ans: 1 },
+    { q: "Salah satu hikmah bersuci dalam kehidupan sehari-hari adalah...", opts: ["Memboroskan air bersih", "Menjaga kesehatan tubuh dan sahnya ibadah", "Menunjukkan kemewahan", "Menghindari pekerjaan rumah"], ans: 1 }
+  ];
+
+  // ================= DATA GAME MENCOCOKKAN =================
+  const pasanganGame = [
+    { id: 1, term: "Thaharah", def: "Menyucikan diri, pakaian, dan tempat dari hadas dan najis" },
+    { id: 2, term: "Najis Mukhaffafah", def: "Najis ringan seperti air kencing bayi laki-laki yang hanya minum ASI" },
+    { id: 3, term: "Hadas Besar", def: "Keadaan tidak suci yang disucikan dengan mandi wajib" },
+    { id: 4, term: "Air Mutlak", def: "Air suci dan menyucikan seperti air hujan, laut, dan sumur" },
+    { id: 5, term: "Tayamum", def: "Bersuci menggunakan debu suci sebagai pengganti wudu/mandi wajib" }
+  ];
+
+  // ================= DATA EVALUASI AKHIR (5 PG) =================
+  const soalEvalPg = [
+    { q: "1. Pakaian Farhan terkena darah luka yang cukup banyak. Langkah bersuci yang tepat adalah...", opts: ["Memercikkan air satu kali", "Membasuhnya hingga hilang warna, bau, dan rasa darah", "Mengusapnya dengan debu", "Membasuh 7 kali dengan tanah"], ans: 1 },
+    { q: "2. Fatimah sedang dalam perjalanan jauh di padang pasir dan tidak menemukan air sama sekali saat waktu Zuhur tiba. Ia diperbolehkan bersuci dengan cara...", opts: ["Meninggalkan salat", "Berwudu dengan air mineral kemasan minum", "Bertayamum dengan debu suci", "Cukup membaca niat saja"], ans: 2 },
+    { q: "3. Berikut ini yang BUKAN termasuk air mutlak adalah...", opts: ["Air embun pagi", "Air mata air pegunungan", "Air sirop manis", "Air hujan"], ans: 2 },
+    { q: "4. Apabila seseorang berwudu dengan mendahulukan membasuh kaki sebelum wajah, maka wudunya...", opts: ["Tetap sah", "Makruh", "Tidak sah karena tidak tertib", "Sunah diulang"], ans: 2 },
+    { q: "5. Contoh perilaku yang mencerminkan hikmah bersuci di lingkungan sekolah adalah...", opts: ["Membuang sampah di laci meja", "Menjaga kebersihan toilet dan tempat wudu madrasah", "Membiarkan sepatu berlumpur masuk musala", "Mencoret-coret dinding kelas"], ans: 1 }
+  ];
+
+  // ================= STATE APLIKASI =================
+  let state = {
+    nama: localStorage.getItem("fikih_nama") || "",
+    kelas: localStorage.getItem("fikih_kelas") || "",
+    materiRead: JSON.parse(localStorage.getItem("fikih_materiRead") || "[]"),
+    kuisDone: localStorage.getItem("fikih_kuisDone") === "true",
+    gameDone: localStorage.getItem("fikih_gameDone") === "true",
+    evalDone: localStorage.getItem("fikih_evalDone") === "true",
+    skorKuis: Number(localStorage.getItem("fikih_skorKuis") || 0),
+    skorEval: Number(localStorage.getItem("fikih_skorEval") || 0),
+    cfgDocs: localStorage.getItem("cfg_docs") || "",
+    cfgSheet: localStorage.getItem("cfg_sheet") || "",
+    cfgScript: localStorage.getItem("cfg_script") || "",
+    cfgYoutube: localStorage.getItem("cfg_youtube") || "https://www.youtube.com/embed/2v9N4W6yR1A"
+  };
+
+  // ================= INISIALISASI =================
+  window.onload = () => {
+    if (state.nama && state.kelas) {
+      document.getElementById("inputNama").value = state.nama;
+      document.getElementById("inputKelas").value = state.kelas;
+      updateBadgeIdentitas();
+    }
+    terapkanConfigGoogle();
+    renderMateriTabs();
+    pilihMateri(0);
+    renderKuis();
+    initGame();
+    renderEvalPg();
+    updateProgress();
+  };
+
+  function simpanIdentitas() {
+    const nama = document.getElementById("inputNama").value.trim();
+    const kelas = document.getElementById("inputKelas").value;
+    if (!nama || !kelas) {
+      alert("Silakan isi Nama Lengkap dan pilih Kelas terlebih dahulu!");
+      return;
+    }
+    state.nama = nama;
+    state.kelas = kelas;
+    localStorage.setItem("fikih_nama", nama);
+    localStorage.setItem("fikih_kelas", kelas);
+    updateBadgeIdentitas();
+    updateProgress();
+    showSection("tujuan", document.querySelectorAll(".nav-btn")[1]);
+  }
+
+  function updateBadgeIdentitas() {
+    document.getElementById("badgeIdentitas").textContent = `👤 ${state.nama} (${state.kelas})`;
+  }
+
+  function showSection(id, btnEl) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ================= PROGRESS BAR =================
+  function updateProgress() {
+    let poin = 0;
+    if (state.nama && state.kelas) poin += 10;
+    poin += Math.min(state.materiRead.length * 5, 40); // maks 40% untuk 8 materi
+    if (state.kuisDone) poin += 20;
+    if (state.gameDone) poin += 15;
+    if (state.evalDone) poin += 15;
+
+    document.getElementById("progressFill").style.width = poin + "%";
+    document.getElementById("progressText").textContent = poin + "%";
+  }
+
+  // ================= MATERI =================
+  function renderMateriTabs() {
+    const wrap = document.getElementById("materiTabs");
+    wrap.innerHTML = dataMateri.map((m, idx) => `
+      <button class="materi-tab ${state.materiRead.includes(idx) ? 'done' : ''}" id="tabMat${idx}" onclick="pilihMateri(${idx})">
+        ${m.judul}
+      </button>
+    `).join("");
+  }
+
+  function pilihMateri(idx) {
+    document.querySelectorAll(".materi-tab").forEach(t => t.classList.remove("active"));
+    document.getElementById("tabMat" + idx).classList.add("active");
+
+    if (!state.materiRead.includes(idx)) {
+      state.materiRead.push(idx);
+      localStorage.setItem("fikih_materiRead", JSON.stringify(state.materiRead));
+      renderMateriTabs();
+      document.getElementById("tabMat" + idx).classList.add("active");
+      updateProgress();
+    }
+
+    const item = dataMateri[idx];
+    document.getElementById("materiDetail").innerHTML = `
+      <div class="illustration-box">
+        ${item.svg}
+        <p style="font-size:0.85rem; font-weight:600; color:var(--secondary); margin-top:8px;">${item.caption}</p>
+      </div>
+      <div>
+        <h3>${item.judul}</h3>
+        ${item.isi}
+        ${idx < dataMateri.length - 1 
+          ? `<button class="btn btn-secondary" onclick="pilihMateri(${idx + 1})">Topik Berikutnya ➡️</button>`
+          : `<button class="btn btn-primary" onclick="showSection('kuis', document.querySelectorAll('.nav-btn')[4])">Lanjut ke Kuis 10 Soal 📝</button>`
+        }
+      </div>
+    `;
+  }
+
+  function gantiVideo(url) {
+    document.getElementById("youtubeFrame").src = url;
+  }
+
+  // ================= KUIS 10 SOAL =================
+  function renderKuis() {
+    const container = document.getElementById("quizContainer");
+    container.innerHTML = soalKuis.map((item, i) => `
+      <div class="question-card">
+        <strong>${i + 1}. ${item.q}</strong>
+        ${item.opts.map((opt, j) => `
+          <label class="option-label">
+            <input type="radio" name="kuis_${i}" value="${j}">
+            <span>${String.fromCharCode(65 + j)}. ${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+  }
+
+  function submitKuis() {
+    let benar = 0;
+    let jawabanSiswa = [];
+    for (let i = 0; i < soalKuis.length; i++) {
+      const terpilih = document.querySelector(`input[name="kuis_${i}"]:checked`);
+      if (!terpilih) {
+        alert(`Soal nomor ${i + 1} belum dijawab!`);
+        return;
+      }
+      const val = Number(terpilih.value);
+      jawabanSiswa.push(String.fromCharCode(65 + val));
+      if (val === soalKuis[i].ans) benar++;
+    }
+
+    const nilai = benar * 10;
+    state.kuisDone = true;
+    state.skorKuis = nilai;
+    localStorage.setItem("fikih_kuisDone", "true");
+    localStorage.setItem("fikih_skorKuis", nilai);
+    updateProgress();
+
+    let umpanBalik = nilai >= 80
+      ? "MasyaAllah, luar biasa! Pemahamanmu tentang bersuci sangat baik."
+      : nilai >= 60
+      ? "Bagus! Terus tingkatkan lagi dengan membaca kembali materi yang belum tepat."
+      : "Tetap semangat! Yuk pelajari ulang materi wudu, najis, dan hadas lalu coba lagi.";
+
+    document.getElementById("kuisResult").innerHTML = `
+      <div class="score-banner">
+        <div>Nilai Kuis Interaktif (${state.nama || "Siswa"})</div>
+        <div class="score-number">${nilai} / 100</div>
+        <p style="font-weight:700; margin-top:6px;">Benar ${benar} dari 10 soal</p>
+        <p>${umpanBalik}</p>
+      </div>
+    `;
+
+    kirimKeGoogleSheet({
+      jenis: "Kuis Interaktif (10 Soal)",
+      nama: state.nama || "Anonim",
+      kelas: state.kelas || "-",
+      jawaban_kuis: jawabanSiswa.join(", "),
+      nilai_kuis: nilai,
+      nilai_evaluasi: "-",
+      jawaban_esai: "-"
+    });
+  }
+
+  function resetKuis() {
+    document.querySelectorAll("#quizContainer input[type=radio]").forEach(r => r.checked = false);
+    document.getElementById("kuisResult").innerHTML = "";
+  }
+
+  // ================= GAME MENCOCOKKAN =================
+  let selectedTermId = null;
+  let matchedCount = 0;
+
+  function initGame() {
+    selectedTermId = null;
+    matchedCount = 0;
+    document.getElementById("gameStatus").textContent = "Terjawab: 0 / 5";
+
+    const shuffledTerms = [...pasanganGame].sort(() => Math.random() - 0.5);
+    const shuffledDefs = [...pasanganGame].sort(() => Math.random() - 0.5);
+
+    document.getElementById("colTerms").innerHTML = shuffledTerms.map(item => `
+      <div class="match-item" id="term_${item.id}" onclick="selectTerm(${item.id})">📌 ${item.term}</div>
+    `).join("");
+
+    document.getElementById("colDefs").innerHTML = shuffledDefs.map(item => `
+      <div class="match-item" id="def_${item.id}" onclick="selectDef(${item.id})">💡 ${item.def}</div>
+    `).join("");
+  }
+
+  function selectTerm(id) {
+    const el = document.getElementById("term_" + id);
+    if (el.classList.contains("matched")) return;
+    document.querySelectorAll("#colTerms .match-item").forEach(e => e.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedTermId = id;
+  }
+
+  function selectDef(defId) {
+    const defEl = document.getElementById("def_" + defId);
+    if (!selectedTermId || defEl.classList.contains("matched")) return;
+
+    const termEl = document.getElementById("term_" + selectedTermId);
+    if (selectedTermId === defId) {
+      termEl.classList.remove("selected");
+      termEl.classList.add("matched");
+      defEl.classList.add("matched");
+      selectedTermId = null;
+      matchedCount++;
+      document.getElementById("gameStatus").textContent = `Terjawab: ${matchedCount} / 5`;
+
+      if (matchedCount === pasanganGame.length) {
+        state.gameDone = true;
+        localStorage.setItem("fikih_gameDone", "true");
+        updateProgress();
+        document.getElementById("gameStatus").textContent = "🎉 Hebat! Semua istilah berhasil dicocokkan!";
+      }
+    } else {
+      defEl.classList.add("wrong");
+      setTimeout(() => defEl.classList.remove("wrong"), 500);
+    }
+  }
+
+  // ================= EVALUASI AKHIR =================
+  function renderEvalPg() {
+    document.getElementById("evalPgContainer").innerHTML = soalEvalPg.map((item, i) => `
+      <div class="question-card">
+        <strong>${item.q}</strong>
+        ${item.opts.map((opt, j) => `
+          <label class="option-label">
+            <input type="radio" name="eval_${i}" value="${j}">
+            <span>${String.fromCharCode(65 + j)}. ${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+  }
+
+  function submitEvaluasi() {
+    let benar = 0;
+    for (let i = 0; i < soalEvalPg.length; i++) {
+      const terpilih = document.querySelector(`input[name="eval_${i}"]:checked`);
+      if (!terpilih) {
+        alert(`Soal Evaluasi PG nomor ${i + 1} belum dijawab!`);
+        return;
+      }
+      if (Number(terpilih.value) === soalEvalPg[i].ans) benar++;
+    }
+
+    const esai1 = document.getElementById("esai1").value.trim();
+    const esai2 = document.getElementById("esai2").value.trim();
+    if (!esai1 || !esai2) {
+      alert("Mohon lengkapi kedua jawaban soal esai sebelum mengirim!");
+      return;
+    }
+
+    const nilaiPg = benar * 20;
+    state.evalDone = true;
+    state.skorEval = nilaiPg;
+    localStorage.setItem("fikih_evalDone", "true");
+    localStorage.setItem("fikih_skorEval", nilaiPg);
+    updateProgress();
+
+    document.getElementById("evalResult").innerHTML = `
+      <div class="score-banner">
+        <div>Hasil Evaluasi Akhir (${state.nama || "Siswa"} - ${state.kelas || "-"})</div>
+        <div class="score-number">${nilaiPg} / 100</div>
+        <p style="font-weight:700;">Skor Pilihan Ganda: ${nilaiPg} (Jawaban esai telah dikirim untuk dinilai guru).</p>
+        <p>Alhamdulillah! Kamu telah menyelesaikan pembelajaran Bab Bersuci (Thaharah).</p>
+      </div>
+    `;
+
+    kirimKeGoogleSheet({
+      jenis: "Evaluasi Akhir (PG + Esai)",
+      nama: state.nama || "Anonim",
+      kelas: state.kelas || "-",
+      jawaban_kuis: "-",
+      nilai_kuis: state.skorKuis || "-",
+      nilai_evaluasi: nilaiPg,
+      jawaban_esai: `Esai 1: ${esai1} | Esai 2: ${esai2}`
+    });
+  }
+
+  function ulangSemua() {
+    if (!confirm("Yakin ingin mengulang seluruh progres pembelajaran dari awal?")) return;
+    localStorage.removeItem("fikih_materiRead");
+    localStorage.removeItem("fikih_kuisDone");
+    localStorage.removeItem("fikih_gameDone");
+    localStorage.removeItem("fikih_evalDone");
+    state.materiRead = [];
+    state.kuisDone = false;
+    state.gameDone = false;
+    state.evalDone = false;
+    resetKuis();
+    initGame();
+    document.querySelectorAll("#evalPgContainer input[type=radio]").forEach(r => r.checked = false);
+    document.getElementById("esai1").value = "";
+    document.getElementById("esai2").value = "";
+    document.getElementById("evalResult").innerHTML = "";
+    renderMateriTabs();
+    pilihMateri(0);
+    updateProgress();
+    showSection("home", document.querySelectorAll(".nav-btn")[0]);
+  }
+
+  // ================= INTEGRASI GOOGLE =================
+  function toggleModal(open) {
+    document.getElementById("configModal").classList.toggle("open", open);
+    if (open) {
+      document.getElementById("cfgDocsUrl").value = state.cfgDocs;
+      document.getElementById("cfgSheetUrl").value = state.cfgSheet;
+      document.getElementById("cfgScriptUrl").value = state.cfgScript;
+      document.getElementById("cfgYoutubeUrl").value = state.cfgYoutube;
+    }
+  }
+
+  function simpanConfigGuru() {
+    state.cfgDocs = document.getElementById("cfgDocsUrl").value.trim();
+    state.cfgSheet = document.getElementById("cfgSheetUrl").value.trim();
+    state.cfgScript = document.getElementById("cfgScriptUrl").value.trim();
+    state.cfgYoutube = document.getElementById("cfgYoutubeUrl").value.trim() || state.cfgYoutube;
+
+    localStorage.setItem("cfg_docs", state.cfgDocs);
+    localStorage.setItem("cfg_sheet", state.cfgSheet);
+    localStorage.setItem("cfg_script", state.cfgScript);
+    localStorage.setItem("cfg_youtube", state.cfgYoutube);
+
+    terapkanConfigGoogle();
+    toggleModal(false);
+    alert("Konfigurasi Google berhasil disimpan!");
+  }
+
+  function terapkanConfigGoogle() {
+    if (state.cfgDocs) document.getElementById("btnGoogleDocs").href = state.cfgDocs;
+    if (state.cfgSheet) document.getElementById("btnGoogleSheet").href = state.cfgSheet;
+    if (state.cfgYoutube) document.getElementById("youtubeFrame").src = state.cfgYoutube;
+  }
+
+  function cekLinkGoogle(e, tipe) {
+    const url = tipe === "docs" ? state.cfgDocs : state.cfgSheet;
+    if (!url) {
+      e.preventDefault();
+      alert(`URL Google ${tipe === "docs" ? "Docs" : "Spreadsheet"} belum diatur oleh guru. Klik tombol "Pengaturan Guru" di pojok kanan atas untuk menempelkan tautan.`);
+    }
+  }
+
+  function kirimKeGoogleSheet(payload) {
+    if (!state.cfgScript) {
+      console.log("URL Apps Script belum diatur. Data lokal:", payload);
+      return;
+    }
+    fetch(state.cfgScript, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(err => console.error("Gagal mengirim ke Spreadsheet:", err));
+  }
+</script>
+</body>
+</html>
